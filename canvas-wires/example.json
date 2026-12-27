@@ -1,0 +1,14 @@
+{
+  "document": {
+    "version": 1,
+    "nodes": [
+      {"id":"brief","shapeid":"shape:brief","type":"text","title":"Brief","content":"Review browser behavior"},
+      {"id":"review","shapeid":"shape:review","type":"aichat","title":"Reviewer","meta":{"priority":2}},
+      {"id":"report","shapeid":"shape:report","type":"text","title":"Report"}
+    ],
+    "edges": [
+      {"id":"start","fromnode":"brief","tonode":"review","label":"Inspect"},
+      {"id":"end","fromnode":"review","tonode":"report","label":"Summarize"}
+    ]
+  }
+}

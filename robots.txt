@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://advigrow.online/sitemap.xml

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'">
+<title>Castgrain · Terminal recording analyzer</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#373732;--amber:#ffc477;--ink:#f7edde}
+body{margin:0;background:#101110;color:var(--ink);font:16px system-ui,sans-serif}
+main{max-width:930px;margin:5vh auto;padding:0 clamp(14px,4vw,44px)}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:20px}
+h1{font-size:24px;display:flex;align-items:center;gap:12px;margin:0;letter-spacing:-1px}
+img{width:46px}
+p{color:#bcbab2;line-height:1.6;font-size:14px}
+button{font:600 14px system-ui;cursor:pointer;padding:11px 15px;background:transparent;border:1px solid #52524d;border-radius:7px;color:inherit}
+button:hover{border-color:var(--amber)}
+#open{background:var(--ink);color:#1a1918;border-color:transparent}
+small,label,.mono,output{font:12px ui-monospace,monospace;letter-spacing:.04em;color:#bcbab2}
+small,label{text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin:32px 0}
+strong{display:block;font-size:clamp(24px,4vw,36px);font-weight:450;letter-spacing:-.05em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.panel{border:1px solid var(--line);border-radius:14px;background:#191a18;padding:clamp(14px,3vw,28px)}
+#plot{height:clamp(150px,26vh,260px);display:flex;gap:clamp(2px,0.65vw,7px);margin:22px 0 10px;background:repeating-linear-gradient(to top,#383936 0 1px,transparent 1px 25%);touch-action:pan-y;cursor:crosshair}
+.bar{flex:1;display:flex;align-items:end}
+.bar i{display:block;background:#f2e5d0;width:100%;min-height:3px;border-radius:3px 3px 0 0}
+.bar.empty i{background:#686960}
+.bar.active{background:#efb36a1c;box-shadow:inset 0 2px var(--amber)}
+.bar.active i{background:var(--amber)}
+output,#source,#error{color:var(--amber)}
+input{accent-color:var(--amber);cursor:pointer;margin:14px 0;width:100%}
+#cursor{display:block;width:95%;margin:15px auto 18px}
+hr{border:none;border-top:1px solid var(--line);margin:23px 0}
+#readout{font-size:14px}
+#source:before{content:'●  '}
+@media(max-width:610px){.stats{grid-template-columns:repeat(2,1fr)}main{margin:20px auto}small,label,.mono{font-size:11px}}
+</style>
+<main>
+<header><a style="font:500 14px system-ui;color:inherit" href="../code.html">All tools</a>
+<h1><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDI0IDEwMjQiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iY2FzdGdyYWluIj4KPHJlY3Qgd2lkdGg9IjEwMjQiIGhlaWdodD0iMTAyNCIgcng9IjIyMiIgZmlsbD0iIzE5MTkxYiIvPgo8ZyBmaWxsPSIjZjFlNmQ2IiB0cmFuc2Zvcm09InJvdGF0ZSgyNCA1MTIgNTEyKSI+CjxwYXRoIGQ9Ik00NTMgMjM3QzYwNSA0MzEgNjU2IDQ4NyA4ODggNTAzQzczMCA1MzMgNzM1IDU4OSA4MzIgNzU1QzY2MCA1NzkgNTgwIDUwMSA0MjYgNTA4QzU1MSA0NzEgNTgxIDQyMyA0NTMgMjM3WiIvPjxwYXRoIGQ9Ik0zMTEgNjIzQzExOCA2OTAgMTIwIDY0MCAyMzAgNTY2QzM3NiA0NTkgNjUzIDI5MiA3MzYgMjkxQzc3NiAyODcgNzQ1IDM0MiA3MTIgMzg0Qzc4MSAzMjYgODYyIDIzNSA3ODcgMjM0QzY1OSAyMjcgMjE0IDUyNyAxNDQgNjAyQzU4IDY5NiAxODAgNjgzIDMxMSA2MjNaIi8+CjxjaXJjbGUgY3g9IjMxMCIgY3k9IjMxNCIgcj0iNTAiLz48L2c+CjxnIHN0cm9rZT0iIzE5MTkxYiIgc3Ryb2tlLXdpZHRoPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MzQgNTE5KSBzY2FsZSgwLjc2KSI+CjxwYXRoIGQ9Ik0tNDUgMHY2TS0yMiAtMjJ2NTBNMCAtNDV2OTBNMjIgLTI2djUyTTQ1IDB2NiIvPjwvZz48L3N2Zz4=" alt="">Castgrain</h1>
+<nav><button id="reset">Load sample</button><button id="open">Open .cast ↑</button></nav>
+<input id="file" type="file" accept=".cast,.json,.jsonl" hidden>
+</header>
+<p>Inspect terminal activity without replaying commands. Choose an asciinema v2 recording up to 8 MiB. All processing stays in this tab.</p>
+<p id="error" role="alert"></p>
+<section class="stats">
+<div><small>Duration</small><strong id="duration"></strong></div>
+<div><small>Idle time</small><strong id="idle"></strong></div>
+<div><small>Longest gap</small><strong id="longest"></strong></div>
+<div><small>Output</small><strong id="total"></strong></div>
+</section>
+<section class="panel">
+<div class="row"><small id="source"></small><span class="mono" id="info"></span></div>
+<div id="plot" aria-hidden="true"></div>
+<div class="row mono"><span>0 s</span><span id="scale"></span><span id="end"></span></div>
+<input type="range" id="cursor" min="0" max="19" value="1" aria-label="Selected output bin">
+<div class="row"><label for="cursor">Selected interval</label><output id="readout" for="cursor"></output></div>
+<hr>
+<div class="row"><label for="threshold">Idle threshold</label><output id="limit" for="threshold"></output></div>
+<input type="range" id="threshold" min="0.1" max="10" step="0.1" value="2">
+<div class="row mono"><span>0.1 s</span><span>10 s</span></div>
+</section>
+<p>Drag across the chart to inspect output bytes per interval. Every gap at least as long as the threshold counts in full. Input, output, resize and marker events all interrupt a gap.</p>
+</main>
+<script>
+const sample = String.raw`
+{"version":2,"width":80,"height":24}
+[0,"o","$ "]
+[0.2,"i","date\r"]
+[0.3,"o","Sun Nov 8 10:01:23 UTC 2026\r\n"]
+[4.3,"o","$ "]
+`.trim();
+
+function analyze(text) {
+  const lines = text.trim().split('\n');
+  if (JSON.parse(lines[0])?.version !== 2) throw Error();
+  const bytes = new TextEncoder();
+  const bins = Array(20).fill(0);
+  const gaps = [];
+  let previous = 0, longest = 0, step = .25;
+  for (let i = 1; i < lines.length; ++i) {
+    const event = JSON.parse(lines[i]);
+    if (!Array.isArray(event) || event.length !== 3) throw Error();
+    const [time, type, payload] = event;
+    if (!Number.isFinite(time) || time < previous || time > 1e15 ||
+        typeof type !== 'string' || typeof payload !== 'string') throw Error();
+    const gap = time - previous;
+    gaps.push(gap);
+    longest = Math.max(longest, gap);
+    previous = time;
+    while (time >= bins.length * step) {
+      for (let k = 0; k < 10; k++) bins[k] = bins[k*2] + bins[k*2+1];
+      bins.fill(0, 10);
+      step *= 2;
+    }
+    if (type === 'o') bins[Math.floor(time/step)] += bytes.encode(payload).length;
+  }
+  return {bins, gaps, longest, step, duration:previous};
+}
+
+function idleTime(profile, threshold) {
+  return profile.gaps.reduce((sum,gap) => gap >= threshold ? sum+gap : sum, 0);
+}
+
+const el = id => document.getElementById(id);
+const plot = el('plot'), cursor = el('cursor'), threshold = el('threshold');
+const seconds = n => n.toFixed(2)+' s';
+let current, request = 0;
+
+function select(index) {
+  cursor.value = index;
+  Array.from(plot.children).forEach((bar,i) => bar.classList.toggle('active', i===index));
+  const {step,bins} = current;
+  const label = seconds(index*step)+' – '+seconds((index+1)*step)+' · '+bins[index].toLocaleString()+' B';
+  el('readout').textContent = label;
+  cursor.setAttribute('aria-valuetext',label);
+}
+
+function updateIdle() {
+  el('limit').textContent = seconds(+threshold.value);
+  el('idle').textContent = seconds(idleTime(current, +threshold.value));
+}
+
+function display(profile, source) {
+  current = profile;
+  const {bins, gaps, longest, step, duration} = current;
+  const peak = Math.max(...bins);
+  el('error').textContent = '';
+  el('source').textContent = source;
+  el('info').textContent = gaps.length+' events · '+step+' s/bin';
+  el('duration').textContent = seconds(duration);
+  el('longest').textContent = seconds(longest);
+  el('total').textContent = bins.reduce((a,b)=>a+b).toLocaleString()+' B';
+  el('scale').textContent = 'Peak '+peak.toLocaleString()+' B';
+  el('end').textContent = seconds(step*bins.length);
+  plot.replaceChildren();
+  for (const value of bins) {
+    const bar = document.createElement('div');
+    bar.className = value ? 'bar' : 'bar empty';
+    const fill = document.createElement('i');
+    fill.style.height = (100*value/(peak || 1))+'%';
+    bar.append(fill);
+    plot.append(bar);
+  }
+  select(bins.indexOf(peak));
+  updateIdle();
+}
+
+function scrub(event) {
+  const box = plot.getBoundingClientRect();
+  select(Math.max(0,Math.min(19,Math.floor(20*(event.clientX-box.left)/box.width))));
+}
+plot.onpointerdown = e => {plot.setPointerCapture(e.pointerId); scrub(e)};
+plot.onpointermove = e => {if(plot.hasPointerCapture(e.pointerId)) scrub(e)};
+cursor.oninput = () => select(+cursor.value);
+threshold.oninput = updateIdle;
+el('open').onclick = () => el('file').click();
+el('file').onchange = async e => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const id = ++request;
+  try {
+    if (file.size > 8*1024*1024) throw Error();
+    const text = await file.text();
+    if (id === request) display(analyze(text), 'Local recording');
+  } catch {
+    if (id === request) el('error').textContent = 'Unable to load. Check the v2 format and 8 MiB size limit. Previous results retained.';
+  }
+};
+el('reset').onclick = () => {
+  ++request;
+  threshold.value = 2;
+  display(analyze(sample), 'Sample · demo.cast');
+};
+el('reset').onclick();
+</script>
+</html>

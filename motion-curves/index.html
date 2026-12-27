@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head><style>@view-transition{navigation:auto}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151619">
+<title>Motion Curves · advigrow</title>
+<link rel="icon" href="../media/motion-curves.svg">
+<link rel="stylesheet" href="editor.css">
+<script defer src="curve.js"></script>
+<script defer src="editor.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="../media/motion-curves.svg" alt="" width="40" height="40">Motion Curves</h1>
+  <a href="../code.html" target="_parent">All tools</a>
+</header>
+<main>
+  <section aria-labelledby="graph-title">
+    <div class="line">
+      <h2 id="graph-title">Easing curve</h2>
+      <select id="preset" aria-label="Curve preset">
+        <option>Glide</option><option>Spring</option><option>Linear</option><option>Ease in out</option><option disabled>Custom</option>
+      </select>
+    </div>
+    <div class="panel">
+      <div class="graph">
+        <svg viewBox="-32 -80 364 460" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M30 0H0V30" fill="none" stroke="#47474e"/>
+            </pattern>
+            <linearGradient id="fade" x2="0" y2="1">
+              <stop stop-color="#ddfb8d" stop-opacity=".13"/><stop offset="1" stop-color="#ddfb8d" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="300" height="300" fill="url(#grid)" stroke="#56565d"/>
+          <path id="diagonal" d="M0 300L300 0" stroke="#696971" stroke-dasharray="3 4"/>
+          <path id="fill" fill="url(#fade)"/>
+          <path id="arms" stroke="#c7b7ff" stroke-width="1.6" fill="none"/>
+          <path id="curve" fill="none" stroke="#ddfb8d" stroke-width="3"/>
+          <path id="cursor" fill="none" stroke="#f5f1ff" stroke-dasharray="4 4"/>
+          <circle cx="0" cy="300" r="4" fill="#ddfb8d"/>
+          <circle cx="300" cy="0" r="4" fill="#ddfb8d"/>
+          <circle id="linear-dot" r="7" fill="#151619" stroke="#c7b7ff" stroke-width="2"/>
+          <circle id="dot" r="6" fill="white" stroke="#17171a" stroke-width="3"/>
+        </svg>
+        <button class="handle" data-i="0" aria-label="First control point" aria-describedby="instructions"></button>
+        <button class="handle" data-i="2" aria-label="Second control point" aria-describedby="instructions"></button>
+      </div>
+    </div>
+    <div id="coords"></div>
+    <p id="instructions">Drag either point or focus it and use the arrow keys.</p>
+  </section>
+  <section aria-labelledby="preview-title">
+    <div class="line">
+      <h2 id="preview-title">Type preview</h2>
+      <button id="compare" aria-pressed="false" aria-controls="stage">Compare with linear</button>
+    </div>
+    <button id="stage" aria-label="Replay the title animation">
+      <span class="track">
+        <span class="caption"><span id="curve-name">Glide</span><span id="readout"></span></span>
+        <span class="word" id="type">KronOS</span>
+      </span>
+      <span class="track reference">
+        <span class="caption">Linear<span id="linear-readout"></span></span>
+        <span class="word" id="linear-type">KronOS</span>
+      </span>
+    </button>
+    <div class="line">
+      <button id="play"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8a7 7 0 1 1 1 6M3 2v6h6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Replay</button>
+      <label>Duration
+        <select id="duration"><option value="300">300 ms</option><option value="750" selected>750 ms</option><option value="1200">1200 ms</option><option value="2000">2000 ms</option></select>
+      </label>
+    </div>
+    <input id="time" type="range" min="0" max="1000" value="1000" aria-label="Scrub timeline" aria-describedby="tip">
+    <p id="tip">Scrub to inspect a frame. Use arrow keys for finer timing.</p>
+  </section>
+</main>
+<footer>
+  <code id="result"></code>
+  <button id="copy">Copy CSS</button>
+  <span role="status" id="notice"></span>
+</footer>
+</body>
+</html>

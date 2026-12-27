@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head><style>@view-transition{navigation:auto}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#611c1b">
+<meta name="description" content="Damascus Bread & Pastry Shop on Atlantic Avenue in Brooklyn. Browse a sample bread and pastry counter and plan a visit.">
+<title>Damascus Bread &amp; Pastry Shop · Brooklyn</title>
+<link rel="preload" href="../media/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="bakery.css">
+<script src="bakery.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+ <symbol id="ears" viewBox="-45 -48 90 96">
+  <g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M0 42Q1 4 0-29M0-21Q-9-33 0-45Q8-33 0-21M0-8Q-12-12-12-28Q-3-22 0-8Q3-22 12-28Q12-12 0-8M0 5Q-13 1-13-14Q-2-8 0 5Q2-8 13-14Q13 1 0 5M0 19Q-14 12-15-1Q-3 5 0 19Q3 5 15-1Q14 12 0 19"/>
+   <path d="M-8 40Q-27 17-31-12M-25 7Q-41 4-42-12Q-29-6-25 7Q-20-1-22-10M-28-3Q-38-11-34-24Q-26-18-28-3M-18 23Q-32 24-39 8Q-22 11-18 23Q-18 14-20 9M-5 37Q-23 40-30 26Q-16 26-5 37"/>
+   <path d="M8 40Q27 17 31-12M25 7Q41 4 42-12Q29-6 25 7Q20-1 22-10M28-3Q38-11 34-24Q26-18 28-3M18 23Q32 24 39 8Q22 11 18 23Q18 14 20 9M5 37Q23 40 30 26Q16 26 5 37"/>
+  </g>
+ </symbol>
+ <symbol id="basket" viewBox="0 0 24 24"><path d="M2 10h20l-2 10H4L2 10Zm2 0L9 3m11 7-5-7M8 13v4m4-4v4m4-4v4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<a href="#counter" class="skip">Skip to menu</a>
+<header>
+ <nav aria-label="Main navigation"><a href="#counter">Menu</a><a href="#visit">Visit</a></nav>
+ <a class="mark" href="#top" aria-label="Damascus home"><svg aria-hidden="true" viewBox="0 0 90 96"><use href="#ears"/></svg></a>
+ <div class="quick"><a class="phone" href="tel:+17186257070">Call the shop</a>
+ <button class="basket" data-open aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#basket"/></svg> Box (<span data-count>0</span>)</button></div>
+</header>
+<main>
+ <section class="hero" aria-labelledby="name">
+  <img class="loaf" src="../media/damascus.webp" width="1400" height="933" alt="A still life of torn loaves and golden layered pastry" fetchpriority="high">
+  <div class="wordmark">
+   <p class="kicker">Brooklyn, New York</p>
+   <h1 id="name">Damascus</h1>
+   <p class="byline">Bread &amp; Pastry Shop</p>
+  </div>
+  <div class="hero-base">
+   <a class="primary" href="#counter">Explore the counter</a>
+   <a class="address" href="#visit">195 Atlantic Avenue</a>
+  </div>
+ </section>
+ <section id="counter" aria-labelledby="selection">
+  <div class="counter-inner">
+   <figure id="portrait" aria-hidden="true">
+    <img src="../media/bread.webp" alt="" width="960" height="960" loading="lazy" class="chosen">
+    <img src="../media/sesame.webp" alt="" width="960" height="960" loading="lazy">
+    <img src="../media/pastry.webp" alt="" width="960" height="960" loading="lazy">
+    <img src="../media/damascus.webp" alt="" width="1400" height="933" loading="lazy">
+   </figure>
+   <div class="counter-copy">
+    <p class="kicker">Sample menu</p>
+    <h2 id="selection">Fill a <em>box.</em></h2>
+    <p class="intro">Choose a loaf for the table or a pastry to share. This sample box stays on your device. Call the shop for today’s selection and prices.</p>
+    <ul class="products">
+     <li data-price="5"><img src="../media/bread.webp" alt="" width="72" height="72" loading="lazy"><div><h3>Flatbread</h3><p>Soft, puffed pita</p></div><span>$5</span></li>
+     <li data-price="4"><img src="../media/sesame.webp" alt="" width="72" height="72" loading="lazy"><div><h3>Sesame bread</h3><p>A golden sesame ring</p></div><span>$4</span></li>
+     <li data-price="6"><img src="../media/pastry.webp" alt="" width="72" height="72" loading="lazy"><div><h3>Layered pastry</h3><p>Fine sheets of crisp filo</p></div><span>$6</span></li>
+     <li data-price="18"><img src="../media/damascus.webp" alt="" width="72" height="72" loading="lazy"><div><h3>Pastry assortment</h3><p>A selection to share</p></div><span>$18</span></li>
+    </ul>
+    <button class="primary" data-open aria-haspopup="dialog">View sample box (<span data-count>0</span>)</button>
+    <p id="notice" class="mini" role="status">Sample products shown with concept imagery.</p>
+    <noscript><p>Enable JavaScript to assemble a sample box.</p></noscript>
+   </div>
+  </div>
+ </section>
+ <section class="visit" id="visit" aria-labelledby="street">
+  <div class="location-photo"><img src="../media/bakery.webp" width="640" height="800" alt="The shop sign and green awning on Atlantic Avenue" loading="lazy"></div>
+  <div class="directions">
+   <svg class="crest" aria-hidden="true" viewBox="0 0 90 96"><use href="#ears"/></svg>
+   <p class="kicker">Visit the bakery</p>
+   <h2 id="street">195 Atlantic<br><em>Avenue</em></h2>
+   <p>Brooklyn, NY 11201</p>
+   <div class="routes"><a class="primary" href="https://www.google.com/maps/search/?api=1&amp;query=Damascus+Bread+and+Pastry+Shop+195+Atlantic+Ave+Brooklyn+NY+11201">Get directions</a><a href="tel:+17186257070">(718) 625-7070</a></div>
+   <p class="mini">Check opening hours, ingredients and allergens with the bakery before visiting.</p>
+  </div>
+ </section>
+</main>
+<footer>
+ <nav aria-label="Shop information" id="original" hidden>
+  <a href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/damascus-bread-pastry-shop/inventory.html">Sample menu</a><a href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/damascus-bread-pastry-shop/gallery.html">Gallery</a><a href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/damascus-bread-pastry-shop/reviews.html">Reviews</a>
+  <a href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/damascus-bread-pastry-shop/visit.html">Visit</a><a href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/damascus-bread-pastry-shop/booking.html">Pickup &amp; delivery</a><a href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/damascus-bread-pastry-shop/services.html">Enquiries</a>
+ </nav>
+ <a href="../damascus.html" id="advigrow" target="_parent" hidden>Back to advigrow</a>
+ <a href="#top">Back to top</a>
+</footer>
+<dialog id="box" aria-labelledby="box-title">
+ <form method="dialog"><button value="close">Close</button></form>
+ <svg class="crest" aria-hidden="true" viewBox="0 0 90 96"><use href="#ears"/></svg>
+ <h2 id="box-title">Your <em>box</em></h2>
+ <p id="empty">Start at the counter to add bread and pastry.</p>
+ <ul id="items"></ul>
+ <div class="total"><span>Sample total</span><output id="total-price">$0</output></div>
+ <p class="mini">This is a preview. No order is placed. Confirm prices and availability directly with the bakery.</p>
+ <div class="box-end"><a class="primary" href="#counter">Back to menu</a><button id="clear">Empty box</button></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,155 @@
+#spin {
+  --navy: #14233c;
+  --cobalt: #214cc8;
+  --rule: #192b4d42;
+  width: 100%;
+  container-type: inline-size;
+  background: #faf8f3;
+  color: var(--navy);
+  text-align: left;
+}
+#spin .spin-body {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: center;
+  margin-inline: auto;
+  max-width: min(1240px,max(720px,152svh));
+}
+#spin canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  opacity: 0;
+}
+#spin canvas:active {cursor: grabbing}
+#spin .spin-controls {
+  width: 100%;
+  margin-inline: auto;
+  padding: clamp(1.2rem,3.7cqw,3.75rem);
+  box-sizing: border-box;
+}
+#spin .spin-meta, #spin .spin-readout, #spin .spin-looks, #spin .spin-sides {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#spin .spin-meta, #spin output {
+  color: var(--cobalt);
+  font: 400 .8125rem/1.35 Mono, ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+#spin .spin-name {
+  margin: clamp(.8rem,2.4cqw,1.8rem) 0 .65rem;
+  font: italic 400 clamp(1.85rem, min(5cqw, 7.6svh), 3.85rem)/1.05 Georgia,serif;
+  letter-spacing: -.055em;
+}
+#spin button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+  font: inherit;
+  font-size: .9375rem;
+  letter-spacing: -.025em;
+}
+#spin .spin-looks {border-bottom: 1px solid var(--rule); flex-wrap: wrap; gap: 0 6px}
+#spin .spin-looks button {gap: .48em; padding-block: 6px}
+#spin .spin-looks button::before {
+  content: '';
+  width: .925em;
+  height: .925em;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #12214a20;
+}
+#spin .world-denim::before {background: #466393}
+#spin .pink-denim::before {background: #df86b2}
+#spin .check-puffer::before {background: #24232b}
+#spin .spin-looks button[aria-pressed="true"]::before {
+  outline: 1px solid var(--cobalt);
+  outline-offset: 2px;
+}
+#spin canvas.inspecting {cursor: crosshair}
+#spin .spin-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .8rem;
+  margin: clamp(.6rem,2cqw,1.75rem) 0 .9rem;
+  min-height: 2.8rem;
+}
+#spin .spin-zoom {
+  flex: none;
+  gap: .38rem;
+  border: 1px solid var(--rule);
+  padding: 0 .8rem;
+  color: var(--cobalt);
+  border-radius: 2rem;
+}
+#spin .spin-zoom:hover {border-color: var(--cobalt)}
+#spin .spin-zoom[aria-pressed="true"] {background: var(--cobalt); color: #fff}
+#spin .spin-zoom[aria-pressed="true"] .spin-plus {display: none}
+#spin .spin-how {
+  font-size: 1rem;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+}
+#spin .spin-readout {font-size: .9375rem}
+#spin input {
+  display: block;
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 40px;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+  background: linear-gradient(#73829b,#73829b) center / 100% 1px no-repeat;
+}
+#spin input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+#spin input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  background: var(--cobalt);
+  border: 0;
+  border-radius: 50%;
+}
+#spin button:hover, #spin button[aria-pressed="true"] {color: var(--cobalt)}
+#spin .spin-sides button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: .35em;
+}
+#spin :focus-visible {outline: 2px solid var(--cobalt); outline-offset: 2px}
+@container (max-width: 710px) {
+  #spin .spin-body {grid-template-columns: 1fr}
+  #spin canvas {max-width: min(100%,46svh); margin-inline: auto}
+  #spin .spin-controls {max-width: 29rem; padding: 1.125rem 5cqw .625rem}
+  #spin .spin-name {font-size: clamp(1.7rem,9cqw,2.75rem); margin-block: .55rem .2rem}
+  #spin .spin-tools {margin-block: .6rem}
+}
+@container (max-width: 350px) {
+  #spin button {font-size: .875rem}
+  #spin .spin-looks button::before {display: none}
+  #spin .spin-looks button[aria-pressed="true"] {text-decoration: underline; text-underline-offset: .35em}
+}

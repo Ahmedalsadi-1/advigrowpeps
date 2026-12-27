@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head><style>@view-transition{navigation:auto}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#29301f">
+<title>Before Coffee · Brooklyn, NY</title>
+<meta name="description" content="A sample morning at Before Coffee, 9 Meserole Street, Brooklyn. Explore the menu concept, put together a tray and find the café.">
+<link rel="preload" href="../media/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../media/playfair-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cafe.css">
+<script src="cafe.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#menu">Skip to menu</a>
+<main id="main">
+<section class="hero" aria-labelledby="title">
+  <div class="scene"><img alt="Still life of a cup of coffee and a newspaper on an olive table in dappled sunlight" width="1400" height="933" fetchpriority="high" src="../media/before-coffee.webp"></div>
+  <header>
+    <a class="brand" href="#top" aria-label="Before Coffee home">
+      <svg viewBox="0 0 76 60" width="72" height="56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M13 26c0 18 9 24 21 24s21-7 21-24zm42 2c15-8 16 10-4 12M4 49q32 14 65 0M22 55q14 4 29 0"/>
+        <path d="M17 22a17 17 0 0 1 34 0M34 1v4M24 3l2 4M15 9l4 3M11 18l4 1M44 3l-2 4M53 9l-4 3M57 18l-4 1"/>
+        <path d="M23 22c0-15 22-15 22 0" fill="currentColor"/>
+      </svg>
+    </a>
+    <nav aria-label="Café">
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Photos</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <button id="open-tray" aria-haspopup="dialog" aria-controls="tray">Tray <span id="count">0</span></button>
+  </header>
+  <div class="intro">
+    <h1 id="title">Before<br><i>Coffee</i></h1>
+    <a class="pill" href="#menu">Explore the menu</a>
+  </div>
+  <div class="footline">
+    <a href="#visit">9 Meserole St<span>Brooklyn, NY</span></a>
+    <time id="clock" aria-label="New York local time"></time>
+  </div>
+</section>
+<section class="counter" id="menu" aria-labelledby="menu-title">
+  <div class="photo"><img src="../media/breakfast.webp" width="573" height="436" alt="A table of pancakes, avocado toast and coffee at Before Coffee" loading="lazy"></div>
+  <div class="selection">
+    <span class="eyebrow">Sample menu</span>
+    <h2 id="menu-title">The morning<br><i>counter</i></h2>
+    <p>Build a tray for the walk to work. The menu and prices are examples. Check with the café for today’s selection.</p>
+    <ul id="items">
+      <li data-cents="350"><div><h3>Espresso</h3><p>A short pour with a golden crema.</p></div><span>$3.50</span><button>+</button></li>
+      <li data-cents="500"><div><h3>Milk coffee</h3><p>Espresso softened with steamed milk.</p></div><span>$5.00</span><button>+</button></li>
+      <li data-cents="550"><div><h3>Cold coffee</h3><p>Chilled coffee poured over ice.</p></div><span>$5.50</span><button>+</button></li>
+      <li data-cents="400"><div><h3>Morning bake</h3><p>A pastry to pair with your coffee.</p></div><span>$4.00</span><button>+</button></li>
+    </ul>
+    <div class="menu-links">
+      <button class="pill" id="view-tray" aria-haspopup="dialog" aria-controls="tray">View tray <span id="subtotal">$0.00</span></button>
+      <a class="text" data-route href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/before-coffee/inventory.html">Full sample menu</a>
+    </div>
+    <span aria-live="polite" id="added"></span>
+  </div>
+</section>
+<section class="visit" aria-labelledby="place" id="visit">
+  <div class="location">
+    <span class="eyebrow">Brooklyn, New York</span>
+    <h2 id="place">Find <i>us</i></h2>
+    <address>9 Meserole St<br>Brooklyn, NY 11206</address>
+    <a class="pill" data-route href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/before-coffee/visit.html">Hours &amp; directions</a>
+    <div class="pickup">
+      <h3>Pickup &amp; delivery</h3>
+      <p>Explore pickup and delivery options. The café confirms availability.</p>
+      <a class="text" data-route href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/before-coffee/booking.html">See options</a>
+    </div>
+  </div>
+  <figure id="gallery">
+    <div class="pictures">
+      <img src="../media/counter.webp" width="755" height="800" alt="The green Before Coffee awning at 9 Meserole Street" loading="lazy">
+      <img src="../media/breakfast.webp" width="573" height="436" alt="A breakfast table with coffee, toast and pancakes" loading="lazy" aria-hidden="true">
+    </div>
+    <figcaption>
+      <button id="change-photo">Next photo <span aria-live="polite">1 / 2</span></button>
+      <a data-route class="text" href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/before-coffee/gallery.html">All photos</a>
+    </figcaption>
+  </figure>
+</section>
+</main>
+<footer>
+  <nav aria-label="More about Before Coffee">
+    <a data-route href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/before-coffee/inventory.html?collection=Coffee">Coffee</a>
+    <a data-route href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/before-coffee/inventory.html?collection=Bakes">Bakes</a>
+    <a data-route href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/before-coffee/reviews.html">Reviews</a>
+    <a data-route href="https://ahmedalsadi-1.github.io/nyc-business-showcase/sites/before-coffee/services.html">Enquiries</a>
+    <a href="#top">Back to top</a>
+  </nav>
+  <div><p>Website concept with sample prices and a staged coffee still life. No orders are placed.</p>
+    <a class="text" id="back" href="../before-coffee.html" target="_parent">Back to advigrow</a>
+  </div>
+</footer>
+<dialog id="tray" aria-labelledby="tray-title">
+  <form method="dialog"><button class="round" aria-label="Close tray" autofocus>×</button></form>
+  <span class="eyebrow">Before Coffee</span>
+  <h2 id="tray-title">Your <i>tray</i></h2>
+  <p id="empty">Add a coffee or a pastry from the sample menu.</p>
+  <ul id="summary"></ul>
+  <div class="total">Sample total <span id="total" aria-live="polite">$0.00</span></div>
+  <p>This tray is just a preview. It won’t place an order or send anything to the café.</p>
+  <div class="menu-links">
+    <a class="pill" id="edit" href="#menu">Back to menu</a>
+    <button class="text" id="reset">Clear tray</button>
+  </div>
+</dialog>
+</body>
+</html>

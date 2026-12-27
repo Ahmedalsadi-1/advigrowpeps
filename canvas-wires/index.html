@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Canvas Wires</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#252940;font:14px system-ui;background:#f6f6f0}
+svg{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab;user-select:none}
+header,footer{position:fixed;display:flex;align-items:center;gap:8px;padding:9px;background:white;border:1px solid #dddde1;border-radius:16px;box-shadow:0 6px 16px #2529400c;flex-wrap:wrap}
+header{top:16px;left:16px;right:16px}footer{bottom:16px;left:16px;max-width:94vw}
+h1{font:600 22px Georgia;margin:0 auto 0 8px}
+button{border:none;background:#f0eff7;color:inherit;padding:10px;border-radius:9px;cursor:pointer;font-weight:600}
+button:hover,button[aria-pressed=true],#add{background:#5044cc;color:white}
+g[data-id]{cursor:move}g[data-id]:hover rect{stroke:#5044cc}
+select{font:inherit;border:1px solid #dddde1;border-radius:9px;padding:8px;max-width:155px}
+#status{color:#5146cc;font-size:12px}button:disabled{opacity:.45;cursor:default}
+@media(max-width:640px){header,footer{gap:4px;padding:6px}button{padding:7px}h1{font-size:17px}footer span{display:none}}
+header,footer{flex-wrap:wrap}header select{max-width:36vw}</style>
+<svg xmlns="http://www.w3.org/2000/svg"><defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#cccbd3"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/><g id="scene"></g></svg>
+<header><a style="font:500 14px system-ui;color:inherit" href="../code.html">All tools</a><h1>Canvas Wires</h1><select aria-label="Workspace"></select><button id="new">New</button><button id="undo" disabled>Undo</button><button id="add">+ Widget</button><button id="link" aria-pressed="false">Connect</button><input hidden type="file" accept=".json" id="file"><button id="open">Import JSON</button><button id="json">KronOS JSON ↓</button><button id="save">SVG ↓</button></header>
+<footer><button id="minus">−</button><output></output><button id="plus">+</button><button id="fit">Fit</button><span>Drag to move · Double-click to rename</span><small id="status" role="status"></small></footer>
+<script type="module" src="canvas.mjs"></script>

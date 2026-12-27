@@ -1,310 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Advigrow Peptides — Precision Research Compounds</title>
-  <meta name="description" content="Research-grade GLP peptides. ≥99% HPLC purity, third-party tested, COA with every lot. For laboratory research use only." />
-  <link rel="stylesheet" href="css/styles.css" />
-</head>
-<body>
-  <header class="site-nav">
-    <a class="nav-logo" href="index.html">ADVIGROW<span> PEPTIDES</span></a>
-    <nav aria-label="Primary">
-      <ul class="nav-links">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="products.html">Collection</a></li>
-        <li><a href="about.html">Our Standard</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        <li class="nav-auth" id="nav-auth" hidden><span id="clerk-signin-slot"></span><span id="clerk-user-slot"></span></li>
-        <li><a class="nav-cta" href="products.html">Shop Collection</a></li>
-      </ul>
-    </nav>
-    <div class="nav-actions">
-      <button class="nav-cart" id="adv-cart-btn" aria-label="Open quote cart"></button>
-      <button class="nav-burger" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
-    </div>
-  </header>
-
-  <nav class="chapter-rail" aria-label="Page chapters">
-    <a href="#collection" data-chapter>01 · Collection</a>
-    <a href="#standard" data-chapter>02 · Standard</a>
-    <a href="#proof" data-chapter>03 · Proof</a>
-    <a href="#trace" data-chapter>04 · Trace</a>
-    <a href="#experiences" data-chapter>05 · Field Notes</a>
-    <a href="#answers" data-chapter>06 · Answers</a>
-  </nav>
-
-  <section class="hero">
-    <div class="hero-media">
-      <img src="assets/img/vial-tray.jpg" alt="Research peptide vials on a laboratory tray" width="1600" height="900" />
-    </div>
-    <div class="hero-inner container">
-      <p class="kicker hero-kicker">Research Use Only · Est. 2026 · USA</p>
-      <h1>Precision.<br /><em>Purity.</em><br />Research.</h1>
-      <p class="hero-sub">A curated collection of GLP-class research compounds — every lot HPLC-verified to ≥99% purity, independently tested, and documented with a Certificate of Analysis before it ships.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="products.html">Explore the Collection</a>
-        <a class="btn btn-outline" href="about.html">Our Standard</a>
-      </div>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>≥99% HPLC Verified</span><span>Third-Party Tested</span><span>Made in USA</span><span>COA With Every Lot</span><span>Research Use Only</span>
-      <span>≥99% HPLC Verified</span><span>Third-Party Tested</span><span>Made in USA</span><span>COA With Every Lot</span><span>Research Use Only</span>
-    </div>
-  </div>
-
-  <main>
-    <section class="section" id="collection">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2><span class="section-num">Chapter 01</span>The Collection</h2>
-          <a class="kicker" href="products.html">View All Products</a>
-        </div>
-        <p class="chapter-line reveal">Every research program starts the same way — with a question. Ours begins with three compounds, held to one standard.</p>
-        <div class="product-grid">
-          <a class="product-card reveal" style="--reveal-delay:0ms" href="product-glp1.html" data-category="single">
-            <div class="card-media">
-              <span class="card-flag">Single Agonist</span>
-              <img src="assets/img/vial-tray.jpg" alt="GLP-1 Semaglutide research vial" loading="lazy" width="800" height="1000" />
-              <span class="card-quick">View Compound</span>
-            </div>
-            <div class="card-meta">
-              <h3>GLP-1</h3>
-              <p class="card-sub">Semaglutide · 31-AA analog · Lyophilized</p>
-              <div class="card-row">
-                <span class="card-price">$95 <small style="color:var(--muted);font-weight:400">/ 10 mg</small></span>
-                <span class="card-purity">≥99% HPLC</span>
-              </div>
-            </div>
-          </a>
-          <a class="product-card reveal" style="--reveal-delay:120ms" href="product-glp2.html" data-category="single">
-            <div class="card-media">
-              <span class="card-flag">Single Agonist</span>
-              <img src="assets/img/glass-vials.jpg" alt="GLP-2 Teduglutide research vial" loading="lazy" width="800" height="1000" />
-              <span class="card-quick">View Compound</span>
-            </div>
-            <div class="card-meta">
-              <h3>GLP-2</h3>
-              <p class="card-sub">Teduglutide · 33-AA analog · Lyophilized</p>
-              <div class="card-row">
-                <span class="card-price">$120 <small style="color:var(--muted);font-weight:400">/ 10 mg</small></span>
-                <span class="card-purity">≥99% HPLC</span>
-              </div>
-            </div>
-          </a>
-          <a class="product-card reveal" style="--reveal-delay:240ms" href="product-glp3.html" data-category="triple">
-            <div class="card-media">
-              <span class="card-flag">Triple Agonist</span>
-              <img src="assets/img/lab-scientist.jpg" alt="GLP-3 Retatrutide research vial" loading="lazy" width="800" height="1000" />
-              <span class="card-quick">View Compound</span>
-            </div>
-            <div class="card-meta">
-              <h3>GLP-3</h3>
-              <p class="card-sub">Retatrutide · 39-AA triple agonist · Lyophilized</p>
-              <div class="card-row">
-                <span class="card-price">$110 <small style="color:var(--muted);font-weight:400">/ 10 mg</small></span>
-                <span class="card-purity">≥99% HPLC</span>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section dark-section" id="standard">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2><span class="section-num">Chapter 02</span>The Standard</h2>
-        </div>
-        <p class="chapter-line reveal">Curiosity is not enough. Before a single vial ships, it must survive four tests that never bend.</p>
-        <div class="stats-band reveal">
-          <div class="stat"><div class="stat-value">99%+</div><div class="stat-label">HPLC Purity, Every Lot</div></div>
-          <div class="stat"><div class="stat-value">3rd</div><div class="stat-label">Party Independent Testing</div></div>
-          <div class="stat"><div class="stat-value">USA</div><div class="stat-label">Synthesized &amp; Warehoused</div></div>
-          <div class="stat"><div class="stat-value">24h</div><div class="stat-label">Order Processing</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="proof">
-      <div class="container split">
-        <div class="split-media reveal">
-          <img src="assets/img/glass-vials.jpg" alt="Clear glass vials in a laboratory setting" loading="lazy" width="1200" height="900" />
-        </div>
-        <div class="reveal" style="--reveal-delay:120ms">
-          <p class="kicker">Chapter 03 · The Proof</p>
-          <h2>A COA on every vial — published before you buy.</h2>
-          <p>Each batch is analyzed by HPLC and mass spectrometry for identity and purity, screened for heavy metals and endotoxins, and shipped only after independent verification. Batch documentation travels with the compound, not with a promise.</p>
-          <a class="btn btn-dark" href="legal.html">Read Our Policy</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="trace">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2><span class="section-num">Chapter 04</span>The Trace</h2>
-          <a class="kicker" href="contact.html">Request a COA</a>
-        </div>
-        <p class="chapter-line reveal">Proof you can hold: every lot is published, numbered, and traceable from synthesis to your bench.</p>
-        <div class="lot-list">
-          <a class="lot-row reveal" href="product-glp1.html"><span><strong>ADV-G1-1042</strong> · GLP-1 Semaglutide 10 mg</span><span class="lot-meta">≥99% HPLC · $95</span></a>
-          <a class="lot-row reveal" style="--reveal-delay:120ms" href="product-glp2.html"><span><strong>ADV-G2-0871</strong> · GLP-2 Teduglutide 10 mg</span><span class="lot-meta">≥99% HPLC · $120</span></a>
-          <a class="lot-row reveal" style="--reveal-delay:240ms" href="product-glp3.html"><span><strong>ADV-G3-0554</strong> · GLP-3 Retatrutide 10 mg</span><span class="lot-meta">≥99% HPLC · $110</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="experiences">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2><span class="section-num">Chapter 05</span>Field Notes</h2>
-          <a class="kicker" href="contact.html">Ask the Lab Desk</a>
-        </div>
-        <p class="chapter-line reveal">The story continues at the bench — what research teams tell us after the COA checks out.</p>
-        <div class="exp-grid">
-          <div class="vial-stage reveal" role="img" aria-label="Illustration of an Advigrow research vial: sealed glass vial with gold crimp cap and batch label">
-            <svg viewBox="0 0 200 300" fill="none" aria-hidden="true">
-              <rect x="70" y="18" width="60" height="26" rx="3" fill="#CA8A04"/>
-              <rect x="70" y="18" width="60" height="8" rx="3" fill="#EAB308"/>
-              <rect x="76" y="44" width="48" height="10" fill="#44403C"/>
-              <path d="M62 54 h76 v14 c0 4 -4 6 -8 6 h-60 c-4 0 -8 -2 -8 -6 z" fill="#A8A29E"/>
-              <rect x="55" y="74" width="90" height="196" rx="12" fill="#E7E5E4"/>
-              <rect x="55" y="74" width="90" height="196" rx="12" stroke="#44403C" stroke-width="2"/>
-              <rect x="63" y="86" width="14" height="172" rx="7" fill="#FFFFFF" opacity="0.7"/>
-              <rect x="55" y="130" width="90" height="96" fill="#FFFFFF" stroke="#44403C" stroke-width="1.5"/>
-              <text x="100" y="152" text-anchor="middle" font-family="Georgia,serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#0C0A09">ADVIGROW</text>
-              <text x="100" y="170" text-anchor="middle" font-family="monospace" font-size="11" fill="#57534E">GLP-1 · 10 mg</text>
-              <text x="100" y="188" text-anchor="middle" font-family="monospace" font-size="10" fill="#57534E">ADV-G1-1042</text>
-              <rect x="78" y="200" width="44" height="16" rx="8" fill="#0C0A09"/>
-              <text x="100" y="212" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" letter-spacing="1.5" fill="#EAB308">RUO</text>
-            </svg>
-          </div>
-          <div class="exp-cards">
-            <figure class="exp-card reveal">
-              <blockquote>"COA in hand before we paid the invoice. First supplier that's done that."</blockquote>
-              <figcaption>Lab Manager · University Core Facility</figcaption>
-            </figure>
-            <figure class="exp-card reveal" style="--reveal-delay:120ms">
-              <blockquote>"Lot ADV-G1-1042 matched its paperwork down to the chromatogram. Our records practically wrote themselves."</blockquote>
-              <figcaption>Analytical Chemist · Contract Research Lab</figcaption>
-            </figure>
-            <figure class="exp-card reveal" style="--reveal-delay:240ms">
-              <blockquote>"One email, COA the same day, cold-chain guidance in the box. Reordering took less time than the reorder form."</blockquote>
-              <figcaption>Procurement Lead · Biotech Startup</figcaption>
-            </figure>
-            <p style="color:var(--muted);font-size:.8rem;line-height:1.7">Reflections on documentation and service from qualified research customers — not efficacy claims. All compounds are RUO, never for human use.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="container">
-        <div class="section-head reveal">
-          <h2><span class="section-num">Chapter 06</span>The Answers</h2>
-          <a class="kicker" href="contact.html">Ask the Lab Desk</a>
-        </div>
-        <p class="chapter-line reveal">Questions close the distance between a listing and a trusted supplier. Ask yours — a specialist answers within one business day.</p>
-        <div class="faq">
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">What does ≥99% HPLC purity actually mean?</button>
-            <div class="faq-a"><div><p>Every lot is analyzed by HPLC for purity and by mass spectrometry for identity. The measured numbers are printed on the batch-matched Certificate of Analysis that ships with the compound — never a promise, always a document.</p></div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">What ships with my order?</button>
-            <div class="faq-a"><div><p>The lyophilized compound, its batch-matched COA, and cold-chain handling guidance. Each vial is traceable to its lot from synthesis to shipment.</p></div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">How fast do orders process?</button>
-            <div class="faq-a"><div><p>Quotes are confirmed within one business day. Paid orders process within 24 hours and ship in 1–2 days from our US facility with tracking by email.</p></div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">Can I see a COA before I buy?</button>
-            <div class="faq-a"><div><p>Yes. Email <a href="mailto:advigrow@gmail.com">advigrow@gmail.com</a> with the compound and lot number and we reply with the document within one business day.</p></div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">How do quote checkout and payment work?</button>
-            <div class="faq-a"><div><p>Submit a quote request with no card charged. We confirm COA and stock, then send a Stripe Payment Link. Card payment activates fully once links go live — see checkout for current status.</p></div></div>
-          </div>
-          <div class="faq-item reveal">
-            <button class="faq-q" aria-expanded="false">Who is eligible to purchase?</button>
-            <div class="faq-a"><div><p>Qualified research end-users (21+) purchasing strictly for in-vitro laboratory research. All compounds are RUO — not for human or veterinary use. Full terms in our <a href="legal.html">RUO policy</a>.</p></div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="cta-band" id="begin">
-      <div class="container reveal">
-        <h2>Build your <em>research</em> on compounds you can verify.</h2>
-        <p>Qualified researchers and laboratories only. Every order ships with batch-matched documentation and cold-chain handling guidance.</p>
-        <a class="btn btn-gold" href="products.html">Shop the Collection</a>
-        <div class="contact-strip">
-          <span>Prefer to talk first?</span>
-          <a href="tel:+13479683894">(347) 968-3894</a>
-          <a href="mailto:advigrow@gmail.com">advigrow@gmail.com</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-logo">ADVIGROW<span> PEPTIDES</span></div>
-          <p>Precision research compounds for qualified laboratories. Documented purity. Verified identity. advigrow.online</p>
-          <div class="footer-contact">
-            <a href="tel:+13479683894">Call / Text · (347) 968-3894</a>
-            <a href="mailto:advigrow@gmail.com">advigrow@gmail.com</a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Shop</h4>
-          <ul>
-            <li><a href="product-glp1.html">GLP-1</a></li>
-            <li><a href="product-glp2.html">GLP-2</a></li>
-            <li><a href="product-glp3.html">GLP-3</a></li>
-            <li><a href="products.html">All Products</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul>
-            <li><a href="about.html">About</a></li>
-            <li><a href="legal.html">Legal &amp; RUO Policy</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Support</h4>
-          <ul>
-            <li><a href="contact.html">COA Requests</a></li>
-            <li><a href="legal.html">Shipping &amp; Returns</a></li>
-            <li><a href="contact.html">Order Support</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-disclaimer">
-        <strong>Research Use Only.</strong> All products sold by Advigrow Peptides are chemical compounds intended strictly for in-vitro laboratory research by qualified professionals. They are not drugs, dietary supplements, or cosmetics, are not evaluated by the FDA, and are not for human or veterinary consumption, diagnostic, or therapeutic use. By purchasing, the buyer confirms they are a qualified research end-user.
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 Advigrow Peptides · advigrow.online — For Laboratory Research Use Only</span>
-        <span id="social-links"><a href="https://www.instagram.com/advigrow/?utm_source=site&utm_medium=footer&utm_campaign=profile">Instagram</a> · <a href="https://www.linkedin.com/company/advigrowpeptides">LinkedIn</a> · <a href="https://x.com/advigrow">X</a> · <a href="https://www.tiktok.com/@advigrow">TikTok</a> · <a href="https://www.reddit.com/user/advigrow/">Reddit</a></span>
-      </div>
-    </div>
-  </footer>
-
-  <a class="sticky-call" href="tel:+13479683894">Call or Text · (347) 968-3894</a>
-  <div class="toast" role="status" aria-live="polite"></div>
-  <script src="js/main.js"></script>
-  <script src="js/cart.js"></script>
-  <script src="js/analytics.js"></script>
-  <script src="js/auth.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081929"><style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="expect" href="#main" blocking="render">
+ <title>advigrow — Independent web design & development</title><meta property="og:site_name" content="advigrow"><meta property="og:title" content="advigrow — Independent web design & development"><meta property="og:type" content="website"><link rel="canonical" href="https://advigrow.online/"><meta property="og:url" content="https://advigrow.online/"><meta property="og:image" content="https://advigrow.online/media/kronos.webp"><meta name="twitter:card" content="summary_large_image"><meta property="og:description" content="Independent web design and development by Ahmed Alsadi. Explore five projects, from a Mac workspace to a Brooklyn bakery."><meta name="description" content="Independent web design and development by Ahmed Alsadi. Explore five projects, from a Mac workspace to a Brooklyn bakery."><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "advigrow", "url": "https://advigrow.online/"}</script>
+ <link rel="icon" type="image/svg+xml" href="mark.svg"><link rel="preload" href="media/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="stories.css"><link rel="stylesheet" href="flow.css"><script defer src="flow.js"></script><script defer src="main.js"></script></head>
+ <body id="top" class="home"><a href="#main" class="skip">Skip to content</a><header><a class="mark" aria-label="advigrow home" href="index.html"><svg width="60" height="40" viewBox="0 0 60 40" fill="currentColor" aria-hidden="true"><path d="M0 39 19 1H32L13 39ZM17 39 36 1H49L30 39ZM34 39 47 13H60L47 39Z"/></svg></a>
+ <nav id="pages" aria-label="Main"><a href="work.html" >Work<sup>05</sup></a><a href="studio.html" >Studio</a><a href="services.html" >Services</a><a href="code.html" >Code</a></nav>
+ <div class="actions"><a class="pill" href="contact.html">Let’s talk<span class="dot"></span></a><button class="menu" aria-controls="pages" aria-label="Menu" aria-expanded="false"><i></i><i></i></button></div></header>
+ <main id="main">
+<div class="sequence"><section class="stage" aria-label="Featured work" aria-roledescription="carousel"><div class="scene" aria-hidden="true"><picture><source media="(max-aspect-ratio: 4/5)" srcset="media/portrait.webp"><img class="slide shown kronos" src="media/kronos.webp" alt="" draggable="false" fetchpriority="high"></picture><img class="slide before-coffee" src="media/before-coffee.webp" alt="" draggable="false" loading="lazy"><img class="slide ime" src="media/ime.webp" alt="" draggable="false" loading="lazy"><img class="slide motion" src="media/motion.webp" alt="" draggable="false" loading="lazy"><img class="slide damascus" src="media/damascus.webp" alt="" draggable="false" loading="lazy"></div>
+ <div class="identity"><h1>advigrow</h1>
+ <p>Independent web design &amp; development<br>studio by <a href="studio.html">Ahmed Alsadi</a>.</p></div>
+ <div class="rail">
+ <div class="featured"><div class="mono"><span>Featured work</span><i></i><span id="count">01 / 05</span></div>
+ <a class="current" href="kronos.html" aria-live="polite"><span>KronOS</span><small>View project</small></a></div>
+ <div class="strip" role="group" aria-label="Project previews"><button type="button" data-link="kronos.html" data-type="Product site" aria-label="Show KronOS" aria-pressed="true"><img class=" kronos" src="media/kronos.webp" alt="" draggable="false" loading="lazy"></button><button type="button" data-link="before-coffee.html" data-type="Website concept" aria-label="Show Before Coffee" aria-pressed="false"><img class=" before-coffee" src="media/before-coffee.webp" alt="" draggable="false" loading="lazy"></button><button type="button" data-link="ime.html" data-type="E-commerce concept" aria-label="Show I’Me Clothing Co." aria-pressed="false"><img class=" ime" src="media/ime.webp" alt="" draggable="false" loading="lazy"></button><button type="button" data-link="motion.html" data-type="Interactive editor" aria-label="Show Motion Curves" aria-pressed="false"><img class=" motion" src="media/motion.webp" alt="" draggable="false" loading="lazy"></button><button type="button" data-link="damascus.html" data-type="Website concept" aria-label="Show Damascus" aria-pressed="false"><img class=" damascus" src="media/damascus.webp" alt="" draggable="false" loading="lazy"></button></div>
+ <a class="archive" href="work.html"><span></span>All work</a></div><a class="dive" href="#scene-kronos" aria-label="Scroll to selected work"><i></i></a></section><section id="scene-kronos" class="plaque showcase-kronos" aria-label="KronOS"><div class="folio-visual"><img class="scenery alpine" src="media/alpine.webp" alt="" draggable="false" loading="lazy"><img class="float-window canvas-map" src="media/canvas-map.webp" alt="Map and phone on a shared KronOS canvas" draggable="false" loading="lazy"></div>
+  <div class="folio-meta mono"><span>Selected work</span><span>01 / 05</span></div>
+  <div class="folio-copy"><span class="mono">Product site</span><h2>KronOS</h2><p>One desktop for you and your agents.</p></div>
+  <a class="story-open" href="kronos.html"><span>Explore the workspace</span></a></section><section id="scene-before-coffee" class="plaque showcase-before-coffee" aria-label="Before Coffee"><div class="folio-visual"><img class="scenery before-coffee" src="media/before-coffee.webp" alt="" draggable="false" loading="lazy"></div>
+  <div class="folio-meta mono"><span>Selected work</span><span>02 / 05</span></div>
+  <div class="folio-copy"><span class="mono">Website concept</span><h2>Before <i>Coffee</i></h2><p>A morning on Meserole Street.</p></div>
+  <a class="story-open" href="before-coffee.html"><span>Discover the café</span></a></section><section id="scene-ime" class="plaque showcase-ime" aria-label="I’Me Clothing Co."><div class="folio-visual"><img class="scenery journal-hero" src="media/journal-hero.webp" alt="" draggable="false" loading="lazy"><img class="swatch pink-denim" src="media/pink-denim.webp" alt="" draggable="false" loading="lazy"></div>
+  <div class="folio-meta mono"><span>Selected work</span><span>03 / 05</span></div>
+  <div class="folio-copy"><span class="mono">E-commerce concept</span><h2>I’Me<span>Clothing Co.</span></h2><p>Two sides to every jacket.</p></div>
+  <a class="story-open" href="ime.html"><span>Turn the looks</span></a></section><section id="scene-motion" class="plaque showcase-motion" aria-label="Motion Curves"><div class="folio-visual"><img class="scenery motion" src="media/motion.webp" alt="" draggable="false" loading="lazy"></div>
+  <div class="folio-meta mono"><span>Selected work</span><span>04 / 05</span></div>
+  <div class="folio-copy"><span class="mono">Interactive editor</span><h2>Motion<br><i>Curves</i></h2><p>Draw a curve. Watch the type respond.</p></div>
+  <a class="story-open" href="motion.html"><span>Open the study</span></a></section><section id="scene-damascus" class="plaque showcase-damascus" aria-label="Damascus"><div class="folio-visual"><img class="scenery pastry" src="media/pastry.webp" alt="" draggable="false" loading="lazy"><img class="swatch sesame" src="media/sesame.webp" alt="" draggable="false" loading="lazy"></div>
+  <div class="folio-meta mono"><span>Selected work</span><span>05 / 05</span></div>
+  <div class="folio-copy"><span class="mono">Website concept</span><h2>Damascus</h2><p>Inside a Brooklyn bread counter.</p></div>
+  <a class="story-open" href="damascus.html"><span>Explore the bakery</span></a></section></div>
+<section class="block dark repo-section"><div class="heading"><h2>From GitHub</h2><a class="textlink" href="code.html">Explore code</a></div><div class="repos"><a class="repo" href="https://github.com/Ahmedalsadi-1/kronos-releases" target="_blank" rel="noopener"><h3>KronOS</h3><p>Mac app releases, setup notes and a guide to the workspace.</p><span class="mono">Releases</span></a><a class="repo" href="https://github.com/Ahmedalsadi-1/nyc-business-showcase" target="_blank" rel="noopener"><h3>NYC Business Showcase</h3><p>125 website concepts for New York shops, cafés and services.</p><span class="mono">HTML / Python</span></a><a class="repo" href="https://github.com/Ahmedalsadi-1/Advigrow-s-studio" target="_blank" rel="noopener"><h3>AdviGrow Studio</h3><p>A workspace for comparing images and video from Veo and ComfyUI.</p><span class="mono">React / TypeScript</span></a></div></section>
+</main><footer><div class="footTop"><div><div class="mono">Have something in mind?</div><a class="big" href="contact.html">Let’s talk<span>.</span></a></div><div><a class="textlink" href="mailto:advigrow@gmail.com">advigrow@gmail.com</a></div></div>
+ <div class="footEnd"><a href="index.html"><svg width="60" height="40" viewBox="0 0 60 40" fill="currentColor" aria-hidden="true"><path d="M0 39 19 1H32L13 39ZM17 39 36 1H49L30 39ZM34 39 47 13H60L47 39Z"/></svg>advigrow</a><a href="work.html">Work</a><a href="studio.html">Studio</a><a href="services.html">Services</a><a href="code.html">Code</a><a class="" href="https://github.com/Ahmedalsadi-1" target="_blank" rel="noopener">GitHub</a><a href="#top">Back to top</a></div></footer></body></html>
